@@ -82,6 +82,19 @@ function route() {
     if (sidebar && window.innerWidth < 992) {
         sidebar.classList.add('collapsed');
     }
+    
+    // Automatically scroll the lesson content container and the browser window to the top
+    const contentContainer = document.querySelector('.course-player-content');
+    if (contentContainer) {
+        contentContainer.scrollTo({
+            top: 0,
+            behavior: 'smooth'
+        });
+    }
+    window.scrollTo({
+        top: 0,
+        behavior: 'smooth'
+    });
 }
 
 // Sidebar Curriculum Builder with Module Progress
@@ -276,7 +289,7 @@ function getThinkQuestion(lessonId) {
         'lesson-2-18': "How would you explain PCA to a non-technical manager in under two minutes?",
         'lesson-2-19': "What are the three most critical takeaways you must remember about PCA?"
     };
-    return questions[lessonId] || "What is the fundamental problem this concept tries to solve, and how does it make our model more efficient?";
+    return questions[lessonId] || null;
 }
 
 function getReflectionPrompt(lessonId) {
@@ -301,7 +314,7 @@ function getReflectionPrompt(lessonId) {
         'lesson-2-18': "Reflection: How would you explain PCA to a business stakeholder who has no background in mathematics or machine learning?",
         'lesson-2-19': "Reflection: Summarize the main steps of PCA. How does it transition from raw data to a reduced-dimensional subspace?"
     };
-    return reflections[lessonId] || "Reflect on how this concept integrates with the rest of your machine learning workflow. What are the key performance metrics you should monitor?";
+    return reflections[lessonId] || null;
 }
 
 function getChallengeQuestion(lessonId) {
@@ -326,7 +339,7 @@ function getChallengeQuestion(lessonId) {
         'lesson-2-18': "Challenge: How does PCA relate to the autoencoder architecture? If an autoencoder has linear activation functions, what subspace does its bottleneck layer learn?",
         'lesson-2-19': "Challenge: Write down the step-by-step mathematical derivation of PCA from scratch, from mean centering to SVD projection."
     };
-    return challenges[lessonId] || "Challenge: Formulate a python script that implements this lesson's concepts from scratch using only NumPy, and compare the outputs with scikit-learn.";
+    return challenges[lessonId] || null;
 }
 
 function getNextLessonPreview(lessonId) {
@@ -351,7 +364,7 @@ function getNextLessonPreview(lessonId) {
         'lesson-2-18': "Next, we will wrap up the module with a quick revision. You will review the core takeaways and test your knowledge before moving on to the next dimensionality reduction technique: t-SNE!",
         'lesson-2-19': "Congratulations! You have completed the PCA module. In the next module, we will explore t-SNE, a powerful non-linear dimensionality reduction technique designed to visualize complex clusters in high-dimensional spaces!"
     };
-    return previews[lessonId] || "In the next lesson, we will continue our journey through dimensionality reduction, exploring more advanced techniques and comparing their performance.";
+    return previews[lessonId] || null;
 }
 
 // Premium content post-processor for visual elements and structured learning flow
@@ -399,11 +412,29 @@ function renderLessonContent(lesson) {
         }
     });
     
+    // Helper to identify if text is a placeholder or default message
+    const isPlaceholder = (text) => {
+        if (!text) return true;
+        const cleaned = text.replace(/<[^>]*>/g, '').trim().toLowerCase();
+        if (!cleaned) return true;
+        if (cleaned.includes('coming soon') || 
+            cleaned.includes('not applicable') || 
+            cleaned.includes('no code') || 
+            cleaned.includes('no implementation') || 
+            cleaned.includes('placeholder') || 
+            /^standard\s+[\w\s-]+\s+details\s+for/i.test(cleaned)) {
+            return true;
+        }
+        return false;
+    };
+
     // Helper to check if a header exists
     const hasHeader = (keys) => {
         return keys.some(key => {
             const normKey = normalizeKey(key);
-            return sections[normKey] && sections[normKey].length > 0;
+            if (!sections[normKey] || sections[normKey].length === 0) return false;
+            const combinedText = sections[normKey].join(' ');
+            return !isPlaceholder(combinedText);
         });
     };
     
@@ -412,7 +443,10 @@ function renderLessonContent(lesson) {
         for (const key of keys) {
             const normKey = normalizeKey(key);
             if (sections[normKey] && sections[normKey].length > 0) {
-                return sections[normKey].join('\n');
+                const combined = sections[normKey].join('\n');
+                if (!isPlaceholder(combined)) {
+                    return combined;
+                }
             }
         }
         return '';
@@ -456,13 +490,14 @@ function renderLessonContent(lesson) {
     </div>`;
     
     // 2. Think Before Learning
-    const thinkHTML = `
+    const thinkQuestion = getThinkQuestion(lesson.id);
+    const thinkHTML = thinkQuestion ? `
     <div class="think-card" style="background: rgba(245, 158, 11, 0.015); border: 1px solid rgba(245, 158, 11, 0.1); padding: 18px; border-radius: var(--border-radius-sm); margin-bottom: 28px;">
         <div style="font-family: var(--font-heading); font-weight: 700; color: #d97706; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px;">Think Before Learning</div>
         <p style="margin: 0; font-size: 14.2px; color: var(--text-primary); font-style: italic; line-height: 1.5;">
-            ${getThinkQuestion(lesson.id)}
+            ${thinkQuestion}
         </p>
-    </div>`;
+    </div>` : '';
     
     // 3. Real-world Problem
     const problemHTML = hasHeader(['why this topic matters', 'why it matters', 'why this matters']) ? `
@@ -561,15 +596,15 @@ function renderLessonContent(lesson) {
             </div>` : ''}
         </div>
     </div>` : '';
-    
     // 10. Reflection
-    const reflectionHTML = `
+    const reflectionPrompt = getReflectionPrompt(lesson.id);
+    const reflectionHTML = reflectionPrompt ? `
     <div class="reflection-card" style="background: rgba(16, 185, 129, 0.015); border: 1px solid rgba(16, 185, 129, 0.1); padding: 18px; border-radius: var(--border-radius-sm); margin-bottom: 32px;">
         <div style="font-family: var(--font-heading); font-weight: 700; color: var(--success); font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px;">Reflection</div>
         <p style="margin: 0; font-size: 14.2px; color: var(--text-primary); line-height: 1.6; font-style: italic;">
-            ${getReflectionPrompt(lesson.id)}
+            ${reflectionPrompt}
         </p>
-    </div>`;
+    </div>` : '';
     
     // 11. Real-world Applications
     const hasApps = hasHeader(['applications', 'advantages', 'limitations']);
@@ -616,22 +651,46 @@ function renderLessonContent(lesson) {
     </div>` : '';
     
     // 14. Challenge Yourself
-    const challengeHTML = `
+    const challengeQuestion = getChallengeQuestion(lesson.id);
+    const challengeHTML = challengeQuestion ? `
     <div class="challenge-card" style="background: rgba(99, 102, 241, 0.015); border: 1px dashed rgba(99, 102, 241, 0.15); padding: 18px; border-radius: var(--border-radius-sm); margin-bottom: 32px;">
         <div style="font-family: var(--font-heading); font-weight: 700; color: var(--primary); font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px;">Challenge Yourself</div>
         <p style="margin: 0; font-size: 14.2px; color: var(--text-primary); line-height: 1.5; font-weight: 500;">
-            ${getChallengeQuestion(lesson.id)}
+            ${challengeQuestion}
         </p>
-    </div>`;
+    </div>` : '';
+
+    // Summary / Key Takeaways
+    const summaryHTML = hasHeader(['summary', 'key takeaways']) ? `
+    <div class="summary-section" style="margin-bottom: 32px;">
+        <h4 style="font-family: var(--font-heading); font-size: 16px; font-weight: 700; color: var(--text-primary); margin-top: 0; margin-bottom: 12px; border-bottom: 1px solid var(--border-color); padding-bottom: 8px; text-transform: uppercase; letter-spacing: 0.5px;">
+            Summary
+        </h4>
+        <div class="section-content" style="font-size: 14.5px; line-height: 1.6; color: var(--text-secondary);">
+            ${getContent(['summary', 'key takeaways'])}
+        </div>
+    </div>` : '';
+
+    // References
+    const referencesHTML = hasHeader(['references']) ? `
+    <div class="references-section" style="margin-bottom: 32px; font-size: 13px; color: var(--text-muted); border-top: 1px solid var(--border-color); padding-top: 16px;">
+        <h5 style="font-family: var(--font-heading); font-size: 13px; font-weight: 700; color: var(--text-muted); margin-top: 0; margin-bottom: 8px; text-transform: uppercase; letter-spacing: 0.5px;">
+            References
+        </h5>
+        <div class="section-content" style="line-height: 1.5;">
+            ${getContent(['references'])}
+        </div>
+    </div>` : '';
     
     // 15. Next Lesson Preview
-    const previewHTML = `
+    const previewText = getNextLessonPreview(lesson.id);
+    const previewHTML = previewText ? `
     <div class="next-preview-section" style="border-top: 1px solid var(--border-color); padding-top: 24px; margin-top: 40px;">
         <div style="font-family: var(--font-heading); font-weight: 700; color: var(--primary); font-size: 12.5px; text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 8px;">Next Lesson Preview</div>
         <p style="margin: 0; font-size: 14.2px; color: var(--text-secondary); line-height: 1.5; font-style: italic;">
-            ${getNextLessonPreview(lesson.id)}
+            ${previewText}
         </p>
-    </div>`;
+    </div>` : '';
     
     // Construct final output
     return `
@@ -648,8 +707,10 @@ function renderLessonContent(lesson) {
     ${reflectionHTML}
     ${appsHTML}
     ${mistakesHTML}
+    ${summaryHTML}
     ${interviewHTML}
     ${challengeHTML}
+    ${referencesHTML}
     ${previewHTML}
     `;
 }
