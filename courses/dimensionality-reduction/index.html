@@ -1,0 +1,438 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dimensionality Reduction - Gradientts Portal</title>
+    
+    <!-- Link to external stylesheets -->
+    <link rel="stylesheet" href="../../assets/css/styles.css">
+    
+    <style>
+        .overview-grid {
+            display: grid;
+            grid-template-columns: 1.4fr 0.6fr;
+            gap: 40px;
+            margin-top: 40px;
+            margin-bottom: 80px;
+        }
+        
+        .overview-title-banner {
+            background: linear-gradient(135deg, rgba(124, 58, 237, 0.1), rgba(59, 130, 246, 0.1));
+            border: 1px solid var(--border-color);
+            border-radius: var(--border-radius-lg);
+            padding: 40px;
+            margin-top: 40px;
+        }
+        
+        .syllabus-module-details {
+            border: 1px solid var(--border-color);
+            background: var(--glass-bg);
+            border-radius: var(--border-radius-md);
+            margin-bottom: 12px;
+            overflow: hidden;
+        }
+        
+        .syllabus-module-details summary {
+            padding: 16px 20px;
+            font-family: var(--font-heading);
+            font-weight: 700;
+            font-size: 15px;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            list-style: none;
+            user-select: none;
+        }
+        
+        .syllabus-module-details summary::-webkit-details-marker {
+            display: none;
+        }
+        
+        .syllabus-module-details summary::after {
+            content: '';
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-right: 2px solid var(--text-muted);
+            border-bottom: 2px solid var(--text-muted);
+            transform: rotate(45deg);
+            margin-bottom: 2px;
+            transition: transform 0.2s;
+        }
+        
+        .syllabus-module-details[open] summary::after {
+            transform: rotate(-135deg);
+            margin-bottom: -2px;
+        }
+        
+        .syllabus-lessons-list {
+            padding: 0 20px 20px 20px;
+            border-top: 1px solid rgba(51, 65, 85, 0.2);
+            padding-top: 12px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .syllabus-lesson-row {
+            display: flex;
+            justify-content: space-between;
+            font-size: 13.5px;
+            color: var(--text-secondary);
+        }
+        
+        @media (max-width: 992px) {
+            .overview-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="main-header">
+        <div class="logo">
+            <a href="../../index.html">Gradientts <span>Portal</span></a>
+        </div>
+
+        <!-- Mobile Menu Toggle Button -->
+        <button id="mobileMenuToggle" class="mobile-menu-toggle" aria-label="Toggle mobile menu" aria-expanded="false">
+            <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none">
+                <line x1="3" y1="12" x2="21" y2="12"></line>
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+        </button>
+
+        <nav class="navbar" aria-label="Main Navigation">
+            <ul>
+                <li><a href="../../index.html">Home</a></li>
+                <li><a href="../../learning-paths.html">Learning Paths</a></li>
+                <li><a href="../../dashboard.html">Dashboard</a></li>
+            </ul>
+        </nav>
+
+        <div class="search-container">
+            <input type="text" placeholder="Search topics, lessons..." id="search-input" aria-label="Search topics" disabled>
+            <button type="submit" class="search-btn" aria-label="Search button">
+                <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            </button>
+        </div>
+
+        <div class="profile-section">
+            <button id="themeToggle" class="theme-toggle" aria-label="Toggle Theme">
+                <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="5"></circle>
+                    <line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line>
+                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                    <line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line>
+                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                </svg>
+                <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                </svg>
+            </button>
+            
+            <!-- Initials Profile Badge & Dropdown -->
+            <div class="profile-initials-badge" id="profileBadge" tabindex="0" role="button" aria-haspopup="true" aria-expanded="false" aria-label="User profile badge">KT</div>
+            <div class="profile-dropdown" id="profileDropdown" aria-label="User options">
+                <a href="../../dashboard.html">
+                    <svg class="menu-svg-icon" viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>
+                    <span>Dashboard</span>
+                </a>
+                <a href="../../dashboard.html#bookmarks">
+                    <svg class="menu-svg-icon" viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+                    <span>Bookmarks</span>
+                </a>
+                <a href="#settings" class="disabled-link">
+                    <svg class="menu-svg-icon" viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                    <span>Settings</span>
+                </a>
+                <a href="#logout" id="logoutLink">
+                    <svg class="menu-svg-icon" viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                    <span>Logout</span>
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Overview Layout -->
+    <main class="section-container">
+        
+        <!-- Banner Title -->
+        <section class="overview-title-banner">
+            <span class="badge badge-beginner">Active Track</span>
+            <h1 style="font-size: 38px; margin-top: 16px; margin-bottom: 8px;">Dimensionality Reduction</h1>
+            <p style="margin-bottom: 0; color: var(--text-secondary); font-size: 15px;">
+                Learn how to compress high-dimensional feature spaces using mathematical coordinates rotations, stochastic neighbor probabilities, and neural bottleneck layers.
+            </p>
+        </section>
+
+        <div class="overview-grid">
+            
+            <!-- Left Side: Syllabus Accordions -->
+            <section class="overview-details">
+                <h2 style="font-size: 20px; font-weight: 700; margin-bottom: 24px;">Course Curriculum Outline</h2>
+                
+                <div class="syllabus-outline-list">
+                    <!-- Module 1 -->
+                    <details class="syllabus-module-details" open>
+                        <summary>Module 1: Foundations of Dimensionality Reduction <span>13 Lessons</span></summary>
+                        <div class="syllabus-lessons-list">
+                            <div class="syllabus-lesson-row"><span>1. Introduction to Machine Learning Features</span> <span>10 mins</span></div>
+                            <div class="syllabus-lesson-row"><span>2. What is Dimensionality?</span> <span>10 mins</span></div>
+                            <div class="syllabus-lesson-row"><span>3. Understanding Feature Space</span> <span>10 mins</span></div>
+                            <div class="syllabus-lesson-row"><span>4. The Curse of Dimensionality</span> <span>12 mins</span></div>
+                            <div class="syllabus-lesson-row"><span>5. Why Dimensionality Reduction is Needed</span> <span>10 mins</span></div>
+                            <div class="syllabus-lesson-row"><span>6. Linear vs Non-linear Dimensionality Reduction</span> <span>10 mins</span></div>
+                            <div class="syllabus-lesson-row"><span>7. Supervised vs Unsupervised Techniques</span> <span>10 mins</span></div>
+                            <div class="syllabus-lesson-row"><span>8. Feature Selection vs Feature Extraction</span> <span>10 mins</span></div>
+                            <div class="syllabus-lesson-row"><span>9. Real-world Applications</span> <span>10 mins</span></div>
+                            <div class="syllabus-lesson-row"><span>10. Workflow of Dimensionality Reduction</span> <span>10 mins</span></div>
+                            <div class="syllabus-lesson-row"><span>11. Interview Questions</span> <span>12 mins</span></div>
+                            <div class="syllabus-lesson-row"><span>12. Quick Revision</span> <span>10 mins</span></div>
+                            <div class="syllabus-lesson-row"><span>13. Assessment Quiz</span> <span>15 mins</span></div>
+                        </div>
+                    </details>
+
+                    <!-- Module 2 -->
+                    <details class="syllabus-module-details">
+                        <summary>Module 2: Principal Component Analysis (PCA) <span>20 Lessons</span></summary>
+                        <div class="syllabus-lessons-list">
+                            <div class="syllabus-lesson-row"><span>1. Introduction to PCA</span> <span>10 mins</span></div>
+                            <div class="syllabus-lesson-row"><span>2. Why Do We Need Dimensionality Reduction?</span> <span>10 mins</span></div>
+                            <div class="syllabus-lesson-row"><span>3. Understanding Features, Dimensions and Variance</span> <span>15 mins</span></div>
+                            <div class="syllabus-lesson-row"><span>4. Covariance and Covariance Matrix</span> <span>15 mins</span></div>
+                            <div class="syllabus-lesson-row"><span>5. Eigenvalues</span> <span>12 mins</span></div>
+                            <div class="syllabus-lesson-row"><span>6. Eigenvectors</span> <span>12 mins</span></div>
+                            <div class="syllabus-lesson-row"><span>7. Principal Components</span> <span>15 mins</span></div>
+                            <div class="syllabus-lesson-row"><span>8. Step-by-Step PCA Workflow</span> <span>15 mins</span></div>
+                            <div class="syllabus-lesson-row"><span>9. Singular Value Decomposition (SVD)</span> <span>15 mins</span></div>
+                            <div class="syllabus-lesson-row"><span>10. PCA Whitening (Advanced Lesson)</span> <span>15 mins</span></div>
+                            <div class="syllabus-lesson-row"><span>11. Worked Numerical Example</span> <span>15 mins</span></div>
+                            <div class="syllabus-lesson-row"><span>12. Python Implementation</span> <span>15 mins</span></div>
+                            <div class="syllabus-lesson-row"><span>13. Visualizations</span> <span>12 mins</span></div>
+                            <div class="syllabus-lesson-row"><span>14. Applications</span> <span>12 mins</span></div>
+                            <div class="syllabus-lesson-row"><span>15. Advantages</span> <span>10 mins</span></div>
+                            <div class="syllabus-lesson-row"><span>16. Limitations</span> <span>10 mins</span></div>
+                            <div class="syllabus-lesson-row"><span>17. Common Mistakes</span> <span>12 mins</span></div>
+                            <div class="syllabus-lesson-row"><span>18. Interview Questions</span> <span>15 mins</span></div>
+                            <div class="syllabus-lesson-row"><span>19. Quick Revision</span> <span>10 mins</span></div>
+                            <div class="syllabus-lesson-row"><span>20. Assessment Quiz</span> <span>15 mins</span></div>
+                        </div>
+                    </details>
+
+                    <!-- Module 3 -->
+                    <details class="syllabus-module-details">
+                        <summary>Module 3: t-Distributed Stochastic Neighbor Embedding (t-SNE) <span>19 Lessons</span></summary>
+                        <div class="syllabus-lessons-list">
+                            <div class="syllabus-lesson-row"><span>1. Introduction to t-SNE</span> <span>10 mins</span></div>
+                            <div class="syllabus-lesson-row"><span>2. Why PCA Alone Is Not Enough</span> <span>10 mins</span></div>
+                            <div class="syllabus-lesson-row"><span>3. The Need for Non-Linear Dimensionality Reduction</span> <span>12 mins</span></div>
+                            <div class="syllabus-lesson-row"><span>4. Understanding Local Neighborhoods</span> <span>10 mins</span></div>
+                            <div class="syllabus-lesson-row"><span>5. Similarity & Probability Distribution</span> <span>12 mins</span></div>
+                            <div class="syllabus-lesson-row"><span>6. High-Dimensional vs Low-Dimensional Space</span> <span>12 mins</span></div>
+                            <div class="syllabus-lesson-row"><span>7. Cost Function (KL Divergence)</span> <span>15 mins</span></div>
+                            <div class="syllabus-lesson-row"><span>8. Step-by-Step t-SNE Workflow</span> <span>15 mins</span></div>
+                            <div class="syllabus-lesson-row"><span>9. Hyperparameters</span> <span>15 mins</span></div>
+                            <div class="syllabus-lesson-row"><span>10. Python Implementation</span> <span>15 mins</span></div>
+                            <div class="syllabus-lesson-row"><span>11. Visualizations</span> <span>12 mins</span></div>
+                            <div class="syllabus-lesson-row"><span>12. Applications</span> <span>12 mins</span></div>
+                            <div class="syllabus-lesson-row"><span>13. Advantages</span> <span>10 mins</span></div>
+                            <div class="syllabus-lesson-row"><span>14. Limitations</span> <span>10 mins</span></div>
+                            <div class="syllabus-lesson-row"><span>15. Common Mistakes</span> <span>12 mins</span></div>
+                            <div class="syllabus-lesson-row"><span>16. Comparison with PCA</span> <span>12 mins</span></div>
+                            <div class="syllabus-lesson-row"><span>17. Interview Questions</span> <span>15 mins</span></div>
+                            <div class="syllabus-lesson-row"><span>18. Quick Revision</span> <span>10 mins</span></div>
+                            <div class="syllabus-lesson-row"><span>19. Assessment Quiz</span> <span>15 mins</span></div>
+                        </div>
+                    </details>
+
+                    <!-- Module 4 -->
+                    <details class="syllabus-module-details">
+                        <summary>Module 4: Uniform Manifold Approximation and Projection (UMAP) <span>18 Lessons</span></summary>
+                        <div class="syllabus-lessons-list">
+                            <div class="syllabus-lesson-row"><span>1. Introduction to UMAP</span> <span>12 mins</span></div>
+                            <div class="syllabus-lesson-row"><span>2. Why UMAP Was Developed</span> <span>10 mins</span></div>
+                            <div class="syllabus-lesson-row"><span>3. Understanding Manifold Learning</span> <span>12 mins</span></div>
+                            <div class="syllabus-lesson-row"><span>4. Local and Global Structure Preservation</span> <span>12 mins</span></div>
+                            <div class="syllabus-lesson-row"><span>5. Nearest Neighbor Graph</span> <span>12 mins</span></div>
+                            <div class="syllabus-lesson-row"><span>6. Mathematical Foundation</span> <span>15 mins</span></div>
+                            <div class="syllabus-lesson-row"><span>7. Step-by-Step UMAP Workflow</span> <span>15 mins</span></div>
+                            <div class="syllabus-lesson-row"><span>8. Hyperparameters</span> <span>15 mins</span></div>
+                            <div class="syllabus-lesson-row"><span>9. Python Implementation</span> <span>15 mins</span></div>
+                            <div class="syllabus-lesson-row"><span>10. Visualizations</span> <span>12 mins</span></div>
+                            <div class="syllabus-lesson-row"><span>11. Applications</span> <span>12 mins</span></div>
+                            <div class="syllabus-lesson-row"><span>12. Advantages</span> <span>10 mins</span></div>
+                            <div class="syllabus-lesson-row"><span>13. Limitations</span> <span>10 mins</span></div>
+                            <div class="syllabus-lesson-row"><span>14. Comparison with PCA and t-SNE</span> <span>12 mins</span></div>
+                            <div class="syllabus-lesson-row"><span>15. Common Mistakes</span> <span>12 mins</span></div>
+                            <div class="syllabus-lesson-row"><span>16. Interview Questions</span> <span>15 mins</span></div>
+                            <div class="syllabus-lesson-row"><span>17. Quick Revision</span> <span>10 mins</span></div>
+                            <div class="syllabus-lesson-row"><span>18. Assessment Quiz</span> <span>15 mins</span></div>
+                        </div>
+                    </details>
+
+                    <!-- Module 5 -->
+                    <details class="syllabus-module-details">
+                        <summary>Module 5: Linear Discriminant Analysis (LDA) <span>18 Lessons</span></summary>
+                        <div class="syllabus-lessons-list">
+                            <div class="syllabus-lesson-row"><span>1. Introduction to LDA</span> <span>10 mins</span></div>
+                            <div class="syllabus-lesson-row"><span>2. Why Supervised Dimensionality Reduction?</span> <span>10 mins</span></div>
+                            <div class="syllabus-lesson-row"><span>3. Understanding Class Separation</span> <span>12 mins</span></div>
+                            <div class="syllabus-lesson-row"><span>4. Within-Class Scatter Matrix</span> <span>12 mins</span></div>
+                            <div class="syllabus-lesson-row"><span>5. Between-Class Scatter Matrix</span> <span>12 mins</span></div>
+                            <div class="syllabus-lesson-row"><span>6. Mathematical Foundation</span> <span>15 mins</span></div>
+                            <div class="syllabus-lesson-row"><span>7. Eigenvalue Problem in LDA</span> <span>15 mins</span></div>
+                            <div class="syllabus-lesson-row"><span>8. Step-by-Step LDA Workflow</span> <span>15 mins</span></div>
+                            <div class="syllabus-lesson-row"><span>9. Python Implementation</span> <span>15 mins</span></div>
+                            <div class="syllabus-lesson-row"><span>10. Visualizations</span> <span>12 mins</span></div>
+                            <div class="syllabus-lesson-row"><span>11. Applications</span> <span>12 mins</span></div>
+                            <div class="syllabus-lesson-row"><span>12. Advantages</span> <span>10 mins</span></div>
+                            <div class="syllabus-lesson-row"><span>13. Limitations</span> <span>10 mins</span></div>
+                            <div class="syllabus-lesson-row"><span>14. Comparison with PCA, t-SNE and UMAP</span> <span>12 mins</span></div>
+                            <div class="syllabus-lesson-row"><span>15. Common Mistakes</span> <span>12 mins</span></div>
+                            <div class="syllabus-lesson-row"><span>16. Interview Questions</span> <span>15 mins</span></div>
+                            <div class="syllabus-lesson-row"><span>17. Quick Revision</span> <span>10 mins</span></div>
+                            <div class="syllabus-lesson-row"><span>18. Assessment Quiz</span> <span>15 mins</span></div>
+                        </div>
+                    </details>
+
+                    <!-- Module 6 -->
+                    <details class="syllabus-module-details">
+                        <summary>Module 6: Neural Autoencoders <span>21 Lessons</span></summary>
+                        <div class="syllabus-lessons-list">
+                            <div class="syllabus-lesson-row"><span>1. Introduction to Autoencoders</span> <span>12 mins</span></div>
+                            <div class="syllabus-lesson-row"><span>2. Why Deep Learning for Dimensionality Reduction?</span> <span>10 mins</span></div>
+                            <div class="syllabus-lesson-row"><span>3. Neural Network Fundamentals</span> <span>12 mins</span></div>
+                            <div class="syllabus-lesson-row"><span>4. Encoder Architecture</span> <span>12 mins</span></div>
+                            <div class="syllabus-lesson-row"><span>5. Latent Space Representation</span> <span>12 mins</span></div>
+                            <div class="syllabus-lesson-row"><span>6. Decoder Architecture</span> <span>12 mins</span></div>
+                            <div class="syllabus-lesson-row"><span>7. Training Process</span> <span>15 mins</span></div>
+                            <div class="syllabus-lesson-row"><span>8. Loss Functions</span> <span>15 mins</span></div>
+                            <div class="syllabus-lesson-row"><span>9. Variational Autoencoders (VAE)</span> <span>15 mins</span></div>
+                            <div class="syllabus-lesson-row"><span>10. Latent Distribution</span> <span>12 mins</span></div>
+                            <div class="syllabus-lesson-row"><span>11. Reparameterization Trick</span> <span>12 mins</span></div>
+                            <div class="syllabus-lesson-row"><span>12. Python Implementation</span> <span>15 mins</span></div>
+                            <div class="syllabus-lesson-row"><span>13. Architecture Visualizations</span> <span>12 mins</span></div>
+                            <div class="syllabus-lesson-row"><span>14. Applications</span> <span>12 mins</span></div>
+                            <div class="syllabus-lesson-row"><span>15. Advantages</span> <span>10 mins</span></div>
+                            <div class="syllabus-lesson-row"><span>16. Limitations</span> <span>10 mins</span></div>
+                            <div class="syllabus-lesson-row"><span>17. Comparison with PCA, t-SNE, UMAP and LDA</span> <span>12 mins</span></div>
+                            <div class="syllabus-lesson-row"><span>18. Common Mistakes</span> <span>12 mins</span></div>
+                            <div class="syllabus-lesson-row"><span>19. Interview Questions</span> <span>15 mins</span></div>
+                            <div class="syllabus-lesson-row"><span>20. Quick Revision</span> <span>10 mins</span></div>
+                            <div class="syllabus-lesson-row"><span>21. Assessment Quiz</span> <span>15 mins</span></div>
+                        </div>
+                    </details>
+
+                    <!-- Module 7 -->
+                    <details class="syllabus-module-details">
+                        <summary>Module 7: Algorithmic Comparison & Summary <span>17 Lessons</span></summary>
+                        <div class="syllabus-lessons-list">
+                            <div class="syllabus-lesson-row"><span>1. Why Compare Dimensionality Reduction Techniques?</span> <span>10 mins</span></div>
+                            <div class="syllabus-lesson-row"><span>2. Review of PCA</span> <span>10 mins</span></div>
+                            <div class="syllabus-lesson-row"><span>3. Review of t-SNE</span> <span>10 mins</span></div>
+                            <div class="syllabus-lesson-row"><span>4. Review of UMAP</span> <span>10 mins</span></div>
+                            <div class="syllabus-lesson-row"><span>5. Review of LDA</span> <span>10 mins</span></div>
+                            <div class="syllabus-lesson-row"><span>6. Review of Autoencoders & VAE</span> <span>10 mins</span></div>
+                            <div class="syllabus-lesson-row"><span>7. Feature-by-Feature Comparison</span> <span>10 mins</span></div>
+                            <div class="syllabus-lesson-row"><span>8. Performance Comparison</span> <span>10 mins</span></div>
+                            <div class="syllabus-lesson-row"><span>9. Visualization Quality Comparison</span> <span>10 mins</span></div>
+                            <div class="syllabus-lesson-row"><span>10. Computational Complexity</span> <span>10 mins</span></div>
+                            <div class="syllabus-lesson-row"><span>11. Choosing the Right Technique</span> <span>10 mins</span></div>
+                            <div class="syllabus-lesson-row"><span>12. Real-World Case Studies</span> <span>12 mins</span></div>
+                            <div class="syllabus-lesson-row"><span>13. Advantages & Limitations Summary</span> <span>10 mins</span></div>
+                            <div class="syllabus-lesson-row"><span>14. Decision Flowchart</span> <span>10 mins</span></div>
+                            <div class="syllabus-lesson-row"><span>15. Interview Questions</span> <span>15 mins</span></div>
+                            <div class="syllabus-lesson-row"><span>16. Quick Revision</span> <span>10 mins</span></div>
+                            <div class="syllabus-lesson-row"><span>17. Assessment Quiz</span> <span>15 mins</span></div>
+                        </div>
+                    </details>
+                </div>
+            </section>
+            
+            <!-- Right Side: Course Parameters Card -->
+            <aside class="overview-sidebar">
+                <div class="glass-card" style="padding: 30px;">
+                    <h3 style="font-size: 18px; margin-bottom: 20px; font-weight: 700;">Course Information</h3>
+                    
+                    <div style="display: flex; flex-direction: column; gap: 16px; margin-bottom: 24px;">
+                        <div style="display: flex; justify-content: space-between; font-size: 14px;">
+                            <span style="color: var(--text-muted);">Difficulty</span>
+                            <span style="font-weight: 600;">Intermediate</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; font-size: 14px;">
+                            <span style="color: var(--text-muted);">Total Lessons</span>
+                            <span style="font-weight: 600;">119 lessons</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; font-size: 14px;">
+                            <span style="color: var(--text-muted);">Assessments</span>
+                            <span style="font-weight: 600;">7 quizzes</span>
+                        </div>
+                        <div style="display: flex; justify-content: space-between; font-size: 14px;">
+                            <span style="color: var(--text-muted);">Time Commitment</span>
+                            <span style="font-weight: 600;">5 Hours</span>
+                        </div>
+                    </div>
+                    
+                    <div class="course-progress-container" style="margin-bottom: 20px;">
+                        <div class="progress-bar-wrapper">
+                            <div class="progress-bar-fill" style="width: 0%;"></div>
+                        </div>
+                        <div class="progress-bar-labels">
+                            <span>Track Progress</span>
+                            <strong>0%</strong>
+                        </div>
+                    </div>
+
+                    <a href="player.html" class="btn btn-primary btn-block">Continue Learning</a>
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="section-container footer-grid">
+            <div class="footer-brand">
+                <a href="../../index.html" class="footer-logo">Gradientts <span>Portal</span></a>
+                <p class="footer-tagline">
+                    An interactive and continuous learning environment designed to bridge the gap between complex mathematical theory and practical code implementation.
+                </p>
+            </div>
+
+            <div class="footer-links-group">
+                <div class="footer-links-col">
+                    <h4>Platform</h4>
+                    <ul>
+                        <li><a href="../../index.html">Home</a></li>
+                        <li><a href="../../learning-paths.html">Learning Paths</a></li>
+                        <li><a href="../../dashboard.html">Dashboard</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links-col">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="../../index.html#roadmap">Curriculum</a></li>
+                        <li><a href="../../index.html#faq">FAQ</a></li>
+                        <li><a href="https://github.com" target="_blank">Documentation</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="section-container bottom-flex">
+                <p>&copy; 2026 Gradientts Learning Portal. All rights reserved.</p>
+                <p class="author-tag">Machine Learning Internship Project | Built by <strong>Karne Trinesh</strong></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Global Application Logic -->
+    <script type="module" src="../../assets/js/app.js"></script>
+</body>
+</html>

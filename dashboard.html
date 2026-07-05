@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard - Gradientts Learning Portal</title>
+    
+    <!-- Link to external stylesheet -->
+    <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+    
+    <!-- Header -->
+    <header class="main-header">
+        <div class="logo">
+            <a href="index.html">Gradientts <span>Portal</span></a>
+        </div>
+
+        <!-- Mobile Menu Toggle Button -->
+        <button id="mobileMenuToggle" class="mobile-menu-toggle" aria-label="Toggle mobile menu" aria-expanded="false">
+            <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none">
+                <line x1="3" y1="12" x2="21" y2="12"></line>
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+        </button>
+
+        <nav class="navbar" aria-label="Main Navigation">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="learning-paths.html">Learning Paths</a></li>
+                <li><a href="dashboard.html" class="active">Dashboard</a></li>
+                <li><a href="index.html#roadmap">Curriculum</a></li>
+                <li><a href="index.html#faq">FAQ</a></li>
+            </ul>
+        </nav>
+
+        <div class="search-container">
+            <input type="text" placeholder="Search topics, lessons..." id="search-input" aria-label="Search topics" disabled>
+            <button type="submit" class="search-btn" aria-label="Search button">
+                <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            </button>
+        </div>
+
+        <div class="profile-section">
+            <button id="themeToggle" class="theme-toggle" aria-label="Toggle Theme">
+                <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="5"></circle>
+                    <line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line>
+                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                    <line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line>
+                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                </svg>
+                <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                </svg>
+            </button>
+            
+            <!-- Initials Profile Badge & Dropdown -->
+            <div class="profile-initials-badge" id="profileBadge" tabindex="0" role="button" aria-haspopup="true" aria-expanded="false" aria-label="User profile badge">KT</div>
+            <div class="profile-dropdown" id="profileDropdown" aria-label="User options">
+                <a href="dashboard.html">
+                    <svg class="menu-svg-icon" viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>
+                    <span>Dashboard</span>
+                </a>
+                <a href="dashboard.html#bookmarks">
+                    <svg class="menu-svg-icon" viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+                    <span>Bookmarks</span>
+                </a>
+                <a href="#settings" class="disabled-link">
+                    <svg class="menu-svg-icon" viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                    <span>Settings</span>
+                </a>
+                <a href="#logout" id="logoutLink">
+                    <svg class="menu-svg-icon" viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                    <span>Logout</span>
+                </a>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Main Content Grid -->
+    <main class="section-container" style="padding-top: 60px;">
+        
+        <div style="background: linear-gradient(135deg, rgba(124, 58, 237, 0.08), rgba(59, 130, 246, 0.08)); border: 1px solid var(--border-color); border-radius: var(--border-radius-lg); padding: 30px; margin-bottom: 40px; display: flex; align-items: center; justify-content: space-between;">
+            <div>
+                <h1 style="font-size: 32px; margin-bottom: 8px;">Welcome Back, Karne Trinesh!</h1>
+                <p style="margin-bottom: 0; color: var(--text-secondary);">Track your Machine Learning Internship curriculum progress, unlock skill milestones, and review completed derivations.</p>
+            </div>
+            <div style="width: 54px; height: 54px; color: var(--primary);">
+                <svg viewBox="0 0 24 24" width="54" height="54" stroke="currentColor" stroke-width="1.5" fill="none"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+            </div>
+        </div>
+
+        <div class="dashboard-grid">
+            <!-- Left Side: Enrolled Courses & Analytics -->
+            <section class="dashboard-main">
+                <h2 class="dashboard-section-title">
+                    <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2.5" fill="none"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                    <span>Study Analytics</span>
+                </h2>
+                
+                <div class="dashboard-stats-grid">
+                    <div class="dashboard-stat-card glass-card">
+                        <span class="dashboard-stat-icon">
+                            <svg viewBox="0 0 24 24" width="28" height="28" stroke="currentColor" stroke-width="2" fill="none"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+                        </span>
+                        <div>
+                            <h3 class="dashboard-stat-num" id="statCompletedLessons">0</h3>
+                            <p class="dashboard-stat-lbl">Lessons Finished</p>
+                        </div>
+                    </div>
+                    
+                    <div class="dashboard-stat-card glass-card">
+                        <span class="dashboard-stat-icon">
+                            <svg viewBox="0 0 24 24" width="28" height="28" stroke="currentColor" stroke-width="2" fill="none"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                        </span>
+                        <div>
+                            <h3 class="dashboard-stat-num">12 Days</h3>
+                            <p class="dashboard-stat-lbl">Current Streak</p>
+                        </div>
+                    </div>
+
+                    <div class="dashboard-stat-card glass-card">
+                        <span class="dashboard-stat-icon">
+                            <svg viewBox="0 0 24 24" width="28" height="28" stroke="currentColor" stroke-width="2" fill="none"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                        </span>
+                        <div>
+                            <h3 class="dashboard-stat-num" id="statHoursSpent">0.0 Hrs</h3>
+                            <p class="dashboard-stat-lbl">Study Time Est.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <h2 class="dashboard-section-title" style="margin-top: 40px;">
+                    <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2.5" fill="none"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+                    <span>Enrolled Curriculums</span>
+                </h2>
+                
+                <article class="course-card glass-card" style="margin: 0; max-width: 100%;">
+                    <div class="course-card-body">
+                        <span class="badge badge-beginner">Machine Learning Track</span>
+                        <h3 class="course-name">Dimensionality Reduction</h3>
+                        <p class="course-description">
+                            Master feature reduction architectures, coordinate rotations, SVD eigendecomposition, topological projections (t-SNE/UMAP), neural bottlenecks, and supervised discriminant classifications.
+                        </p>
+                        
+                        <div class="course-meta-grid" style="border-bottom: none; padding-bottom: 0; margin-bottom: 0;">
+                            <div class="meta-item">
+                                <span class="meta-icon">
+                                    <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+                                </span>
+                                <span class="meta-text"><strong>7</strong> Modules</span>
+                            </div>
+                            <div class="meta-item">
+                                <span class="meta-icon">
+                                    <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+                                </span>
+                                <span class="meta-text"><strong>119</strong> Lessons</span>
+                            </div>
+                            <div class="meta-item">
+                                <span class="meta-icon">
+                                    <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                                </span>
+                                <span class="meta-text"><strong>5 Hours</strong> Est. Time</span>
+                            </div>
+                        </div>
+
+                        <div class="course-progress-container" style="margin-top: 20px;">
+                            <div class="progress-bar-wrapper">
+                                <div class="progress-bar-fill" style="width: 0%;"></div>
+                            </div>
+                            <div class="progress-bar-labels">
+                                <span>Course Progress</span>
+                                <strong>0% Completed</strong>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="course-card-footer" style="display: flex; gap: 16px;">
+                        <a href="courses/dimensionality-reduction/index.html" class="btn btn-secondary">Course Overview</a>
+                        <a href="courses/dimensionality-reduction/player.html" class="btn btn-primary" style="flex: 1;">Resume Learning</a>
+                    </div>
+                </article>
+
+                <!-- Bookmarked lessons -->
+                <h2 class="dashboard-section-title" style="margin-top: 40px;" id="bookmarks">
+                    <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2.5" fill="none"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+                    <span>Bookmarked Lessons</span>
+                </h2>
+                <div class="glass-card" style="padding: 24px; margin-bottom: 40px;">
+                    <div id="bookmarksList" style="display: flex; flex-direction: column; gap: 12px;">
+                        <span style="color: var(--text-muted); font-size: 14px;">No bookmarked lessons yet. Bookmark lessons in the course player to see them here.</span>
+                    </div>
+                </div>
+
+                <!-- Upcoming Lessons -->
+                <h2 class="dashboard-section-title">
+                    <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2.5" fill="none"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                    <span>Upcoming Lessons</span>
+                </h2>
+                <div class="glass-card" style="padding: 24px;">
+                    <div id="upcomingLessonsList" style="display: flex; flex-direction: column; gap: 12px;">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Right Side: Unlocked Badges -->
+            <section class="dashboard-sidebar">
+                <h2 class="dashboard-section-title">
+                    <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2.5" fill="none"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
+                    <span>Unlocked Badges</span>
+                </h2>
+                
+                <div class="badges-container" style="margin-bottom: 32px;">
+                    <div class="badges-grid">
+                        <!-- Badge 1: PCA Pioneer -->
+                        <div class="badge-item locked" id="badge-pca-pioneer">
+                            <div class="badge-graphic">
+                                <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
+                            </div>
+                            <span class="badge-name">PCA Pioneer</span>
+                            <span class="badge-desc">Finished Module 2 Quiz</span>
+                        </div>
+
+                        <!-- Badge 2: Manifold Master -->
+                        <div class="badge-item locked" id="badge-manifold-master">
+                            <div class="badge-graphic">
+                                <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"><polygon points="1 6 12 1 23 6 12 11 1 6"/><polygon points="1 12 12 17 23 12"/><polygon points="1 18 12 23 23 18"/></svg>
+                            </div>
+                            <span class="badge-name">Manifold Master</span>
+                            <span class="badge-desc">Finished t-SNE & UMAP</span>
+                        </div>
+
+                        <!-- Badge 3: Neural Architect -->
+                        <div class="badge-item locked" id="badge-neural-architect">
+                            <div class="badge-graphic">
+                                <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"><path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"/><path d="M12 6v12M6 12h12"/></svg>
+                            </div>
+                            <span class="badge-name">Neural Architect</span>
+                            <span class="badge-desc">Finished Module 6 Quiz</span>
+                        </div>
+
+                        <!-- Badge 4: Specialization -->
+                        <div class="badge-item locked" id="badge-dimensionality-specialist">
+                            <div class="badge-graphic">
+                                <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
+                            </div>
+                            <span class="badge-name">ML Specialist</span>
+                            <span class="badge-desc">Completed all modules</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Recent Activity -->
+                <h2 class="dashboard-section-title">
+                    <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2.5" fill="none"><path d="M12 8v4l3 3"/><circle cx="12" cy="12" r="10"/></svg>
+                    <span>Recent Activity</span>
+                </h2>
+                <div class="glass-card" style="padding: 20px; font-size: 13px;">
+                    <ul id="activityLog" style="list-style: none; display: flex; flex-direction: column; gap: 12px;">
+                        <li>No recent activity recorded yet. Start reading to populate log.</li>
+                    </ul>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="section-container footer-grid">
+            <div class="footer-brand">
+                <a href="index.html" class="footer-logo">Gradientts <span>Portal</span></a>
+                <p class="footer-tagline">
+                    An interactive and continuous learning environment designed to bridge the gap between complex mathematical theory and practical code implementation.
+                </p>
+            </div>
+
+            <div class="footer-links-group">
+                <div class="footer-links-col">
+                    <h4>Platform</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="learning-paths.html">Learning Paths</a></li>
+                        <li><a href="dashboard.html">Dashboard</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links-col">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="index.html#roadmap">Curriculum</a></li>
+                        <li><a href="index.html#faq">FAQ</a></li>
+                        <li><a href="https://github.com" target="_blank">Documentation</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="section-container bottom-flex">
+                <p>&copy; 2026 Gradientts Learning Portal. All rights reserved.</p>
+                <p class="author-tag">Machine Learning Internship Project | Built by <strong>Karne Trinesh</strong></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Global Application Logic -->
+    <script type="module" src="assets/js/app.js"></script>
+    
+    <!-- Dashboard Loader Script -->
+    <script type="module">
+        import { getCourseProgress } from './assets/js/app.js';
+        import { courseData } from './assets/js/course-data.js';
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            const completedItems = JSON.parse(localStorage.getItem('completed_dimensionality-reduction') || '[]');
+            
+            // Calculate stats
+            const lessonItems = completedItems.filter(id => id.startsWith('lesson-'));
+            const completedCount = lessonItems.length;
+            const hoursSpent = (completedCount * 12) / 60; // 12 minutes per lesson
+            
+            // Render Stats in UI
+            document.getElementById('statCompletedLessons').textContent = completedCount;
+            document.getElementById('statHoursSpent').textContent = `${hoursSpent.toFixed(1)} Hrs`;
+            
+            // Update Course Progress Bars
+            const courseFill = document.querySelector('.course-progress-container .progress-bar-fill');
+            const courseText = document.querySelector('.course-progress-container .progress-bar-labels strong');
+            if (courseFill && courseText) {
+                const progress = getCourseProgress('dimensionality-reduction');
+                courseFill.style.width = `${progress}%`;
+                courseText.textContent = `${progress}% Completed`;
+            }
+            
+            // Toggle Badge Locked States
+            if (completedItems.includes('quiz-module-2')) {
+                document.getElementById('badge-pca-pioneer').classList.remove('locked');
+            }
+            if (completedItems.includes('quiz-module-3') && completedItems.includes('quiz-module-4')) {
+                document.getElementById('badge-manifold-master').classList.remove('locked');
+            }
+            if (completedItems.includes('quiz-module-6')) {
+                document.getElementById('badge-neural-architect').classList.remove('locked');
+            }
+            if (completedItems.includes('quiz-module-7')) {
+                document.getElementById('badge-dimensionality-specialist').classList.remove('locked');
+            }
+
+            // Populate Bookmarked Lessons list
+            const bookmarks = JSON.parse(localStorage.getItem('bookmarks_dimensionality-reduction') || '[]');
+            const bookmarksContainer = document.getElementById('bookmarksList');
+            if (bookmarks.length > 0) {
+                bookmarksContainer.innerHTML = '';
+                bookmarks.forEach(lesId => {
+                    // Find lesson details in courseData
+                    let foundLesson = null;
+                    let foundMod = null;
+                    courseData.modules.forEach(mod => {
+                        const les = mod.lessons.find(l => l.id === lesId);
+                        if (les) {
+                            foundLesson = les;
+                            foundMod = mod;
+                        }
+                    });
+                    
+                    if (foundLesson) {
+                        const lesIdx = foundMod.lessons.indexOf(foundLesson);
+                        const link = `courses/dimensionality-reduction/player.html#${foundMod.id}-lesson-${lesIdx}`;
+                        const div = document.createElement('div');
+                        div.style.display = 'flex';
+                        div.style.justifyContent = 'space-between';
+                        div.style.alignItems = 'center';
+                        div.style.borderBottom = '1px solid var(--border-color)';
+                        div.style.paddingBottom = '8px';
+                        div.innerHTML = `
+                            <div>
+                                <a href="${link}" style="font-weight:600; font-size:14px; color:var(--text-primary);">${foundLesson.title}</a>
+                                <div style="font-size:11px; color:var(--text-muted); margin-top:2px;">${foundMod.title}</div>
+                            </div>
+                            <span style="font-size:12px; color:var(--primary); font-weight:600; display:flex; align-items:center; gap:4px;">
+                                <svg viewBox="0 0 24 24" width="14" height="14" stroke="currentColor" stroke-width="2" fill="none"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+                                <span>${foundLesson.time}</span>
+                            </span>
+                        `;
+                        bookmarksContainer.appendChild(div);
+                    }
+                });
+            }
+
+            // Populate Upcoming Lessons list (limit to 3)
+            const upcomingContainer = document.getElementById('upcomingLessonsList');
+            upcomingContainer.innerHTML = '';
+            let upcomingCount = 0;
+            
+            for (let m = 0; m < courseData.modules.length; m++) {
+                const mod = courseData.modules[m];
+                for (let l = 0; l < mod.lessons.length; l++) {
+                    const les = mod.lessons[l];
+                    if (!completedItems.includes(les.id)) {
+                        upcomingCount++;
+                        const div = document.createElement('div');
+                        div.style.display = 'flex';
+                        div.style.justifyContent = 'space-between';
+                        div.style.alignItems = 'center';
+                        div.style.borderBottom = '1px solid var(--border-color)';
+                        div.style.paddingBottom = '8px';
+                        div.innerHTML = `
+                            <div>
+                                <a href="courses/dimensionality-reduction/player.html#${mod.id}-lesson-${l}" style="font-weight:600; font-size:14px;">${les.title}</a>
+                                <div style="font-size:11px; color:var(--text-muted); margin-top:2px;">Module ${m+1}: ${mod.title}</div>
+                            </div>
+                            <span class="lesson-difficulty-badge" style="font-size:10px;">${les.difficulty}</span>
+                        `;
+                        upcomingContainer.appendChild(div);
+                        
+                        if (upcomingCount >= 3) break;
+                    }
+                }
+                if (upcomingCount >= 3) break;
+            }
+            if (upcomingCount === 0) {
+                upcomingContainer.innerHTML = `<span style="color:var(--text-muted); font-size:14px;">Outstanding! You have completed all ${courseData.totalLessons} lessons.</span>`;
+            }
+
+            // Populate Recent Activity Log
+            const activityContainer = document.getElementById('activityLog');
+            if (completedItems.length > 0) {
+                activityContainer.innerHTML = '';
+                const recent = [...completedItems].reverse().slice(0, 4);
+                recent.forEach(id => {
+                    const li = document.createElement('li');
+                    li.style.display = 'flex';
+                    li.style.gap = '10px';
+                    li.style.alignItems = 'center';
+                    
+                    if (id.startsWith('quiz-')) {
+                        const modName = id.replace('quiz-', '');
+                        const mod = courseData.modules.find(m => m.id === modName);
+                        li.innerHTML = `
+                            <svg viewBox="0 0 24 24" width="16" height="16" stroke="var(--warning)" stroke-width="2" fill="none" style="flex-shrink:0;"><circle cx="12" cy="8" r="7"/><polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"/></svg>
+                            <div>Completed Module Quiz: <strong>${mod ? mod.title : id}</strong></div>
+                        `;
+                    } else {
+                        let foundLesson = null;
+                        courseData.modules.forEach(mod => {
+                            const les = mod.lessons.find(l => l.id === id);
+                            if (les) foundLesson = les;
+                        });
+                        li.innerHTML = `
+                            <svg viewBox="0 0 24 24" width="16" height="16" stroke="var(--success)" stroke-width="3" fill="none" style="flex-shrink:0;"><polyline points="20 6 9 17 4 12"/></svg>
+                            <div>Completed Lesson: <strong>${foundLesson ? foundLesson.title : id}</strong></div>
+                        `;
+                    }
+                    activityContainer.appendChild(li);
+                });
+            }
+        });
+    </script>
+</body>
+</html>

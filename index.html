@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gradientts Learning Portal - Master Machine Learning</title>
+    
+    <!-- Link to external stylesheet -->
+    <link rel="stylesheet" href="assets/css/styles.css">
+</head>
+<body>
+    
+    <!-- Header -->
+    <header class="main-header">
+        <div class="logo">
+            <a href="index.html">Gradientts <span>Portal</span></a>
+        </div>
+
+        <!-- Mobile Menu Toggle Button -->
+        <button id="mobileMenuToggle" class="mobile-menu-toggle" aria-label="Toggle mobile menu" aria-expanded="false">
+            <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none">
+                <line x1="3" y1="12" x2="21" y2="12"></line>
+                <line x1="3" y1="6" x2="21" y2="6"></line>
+                <line x1="3" y1="18" x2="21" y2="18"></line>
+            </svg>
+        </button>
+
+        <nav class="navbar" aria-label="Main Navigation">
+            <ul>
+                <li><a href="index.html" class="active">Home</a></li>
+                <li><a href="learning-paths.html">Learning Paths</a></li>
+                <li><a href="dashboard.html">Dashboard</a></li>
+                <li><a href="#roadmap">Curriculum</a></li>
+                <li><a href="#faq">FAQ</a></li>
+            </ul>
+        </nav>
+
+        <div class="search-container">
+            <input type="text" placeholder="Search topics, lessons..." id="search-input" aria-label="Search topics" disabled>
+            <button type="submit" class="search-btn" aria-label="Search button">
+                <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+            </button>
+        </div>
+
+        <div class="profile-section">
+            <button id="themeToggle" class="theme-toggle" aria-label="Toggle Theme">
+                <svg class="sun-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="5"></circle>
+                    <line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line>
+                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                    <line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line>
+                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                </svg>
+                <svg class="moon-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                </svg>
+            </button>
+            
+            <!-- Initials Profile Badge & Dropdown -->
+            <div class="profile-initials-badge" id="profileBadge" tabindex="0" role="button" aria-haspopup="true" aria-expanded="false" aria-label="User profile badge">KT</div>
+            <div class="profile-dropdown" id="profileDropdown" aria-label="User options">
+                <a href="dashboard.html">
+                    <svg class="menu-svg-icon" viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>
+                    <span>Dashboard</span>
+                </a>
+                <a href="dashboard.html#bookmarks">
+                    <svg class="menu-svg-icon" viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+                    <span>Bookmarks</span>
+                </a>
+                <a href="#settings" class="disabled-link">
+                    <svg class="menu-svg-icon" viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                    <span>Settings</span>
+                </a>
+                <a href="#logout" id="logoutLink">
+                    <svg class="menu-svg-icon" viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" stroke-width="2" fill="none"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                    <span>Logout</span>
+                </a>
+            </div>
+        </div>
+    </header>
+    
+    <!-- Hero Section -->
+    <main>
+        <section id="hero" class="hero-section">
+            <div class="section-container hero-container">
+                <div class="hero-content">
+                    <h1 class="hero-title">
+                        Master Machine Learning <br>
+                        <span>One Lesson at a Time</span>
+                    </h1>
+                    <p class="hero-subtitle">
+                        An advanced engineering LMS designed to bridge the gap between high-dimensional linear algebra and production implementations. Learn concepts through structured, step-by-step reading modules.
+                    </p>
+                    <div class="hero-buttons">
+                        <a href="#course" class="btn btn-primary">Start Learning</a>
+                        <a href="#roadmap" class="btn btn-secondary">Explore Curriculum</a>
+                    </div>
+                </div>
+
+                <!-- Professional ML Illustration (No emojis, no cartoons) -->
+                <div class="hero-image">
+                    <div class="illustration-placeholder">
+                        <img src="assets/images/hero_ml_illustration.png" alt="Sleek modern Machine Learning coordinate projection and dimensionality reduction visual map" class="illustration-img" loading="lazy">
+                        <div class="gfx-element element-1"></div>
+                        <div class="gfx-element element-2"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Course Card -->
+        <section id="course" class="course-section">
+            <div class="section-container">
+                <h2 class="section-title">Featured Learning Path</h2>
+                <p class="section-subtitle">Jump straight into the active internship module and master high-dimensional transformations.</p>
+                
+                <article class="course-card glass-card">
+                    <div class="course-card-body">
+                        <span class="badge badge-beginner">Active Track</span>
+                        <h3 class="course-name">Dimensionality Reduction</h3>
+                        <p class="course-description">
+                            Master the art of reducing features without losing critical information. Learn standard industry techniques like PCA, PCA Whitening, t-SNE, UMAP, LDA, and Autoencoders from mathematical foundations to practical implementation.
+                        </p>
+                        
+                        <div class="course-meta-grid">
+                            <div class="meta-item">
+                                <span class="meta-icon">
+                                    <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+                                </span>
+                                <span class="meta-text"><strong>7</strong> Modules</span>
+                            </div>
+                            <div class="meta-item">
+                                <span class="meta-icon">
+                                    <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line></svg>
+                                </span>
+                                <span class="meta-text"><strong>119</strong> Lessons</span>
+                            </div>
+                            <div class="meta-item">
+                                <span class="meta-icon">
+                                    <svg viewBox="0 0 24 24" width="18" height="18" stroke="currentColor" stroke-width="2" fill="none"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
+                                </span>
+                                <span class="meta-text"><strong>5 Hours</strong> Est. Time</span>
+                            </div>
+                        </div>
+
+                        <div class="course-progress-container">
+                            <div class="progress-bar-wrapper">
+                                <div class="progress-bar-fill" style="width: 0%;"></div>
+                            </div>
+                            <div class="progress-bar-labels">
+                                <span>Course Progress</span>
+                                <strong>0% Completed</strong>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="course-card-footer">
+                        <a href="courses/dimensionality-reduction/index.html" class="btn btn-primary btn-block">Continue Learning</a>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <!-- Roadmap Section -->
+        <section id="roadmap" class="roadmap-section">
+            <div class="section-container">
+                <h2 class="section-title">The Learning Roadmap</h2>
+                <p class="section-subtitle">Follow this step-by-step path structured to take you from core prerequisites to advanced architectural models.</p>
+                
+                <div class="roadmap-timeline">
+                    <!-- Module 1 -->
+                    <div class="roadmap-node">
+                        <div class="node-badge">Module 1</div>
+                        <div class="node-content">
+                            <h3>Foundations of Dimensionality Reduction</h3>
+                            <p>Introduction • Curse of Dimensionality • Types • Applications</p>
+                        </div>
+                    </div>
+
+                    <div class="roadmap-connector">
+                        <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>
+                    </div>
+
+                    <!-- Module 2 -->
+                    <div class="roadmap-node">
+                        <div class="node-badge">Module 2</div>
+                        <div class="node-content">
+                            <h3>Principal Component Analysis (PCA)</h3>
+                            <p>Introduction • Mathematics • Workflow • Covariance • Eigenvalues • Eigenvectors • SVD • Whitening • Applications</p>
+                        </div>
+                    </div>
+
+                    <div class="roadmap-connector">
+                        <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>
+                    </div>
+
+                    <!-- Module 3 -->
+                    <div class="roadmap-node">
+                        <div class="node-badge">Module 3</div>
+                        <div class="node-content">
+                            <h3>t-SNE Visualization</h3>
+                            <p>Manifold Mapping • Gaussian Similarity • Student-t & Crowding • KL Divergence • MNIST Visuals</p>
+                        </div>
+                    </div>
+
+                    <div class="roadmap-connector">
+                        <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>
+                    </div>
+
+                    <!-- Module 4 -->
+                    <div class="roadmap-node">
+                        <div class="node-badge">Module 4</div>
+                        <div class="node-content">
+                            <h3>Uniform Manifold Approximation and Projection (UMAP)</h3>
+                            <p>Introduction • Manifold Hypothesis • Local/Global preservation • Graph topology • PyNNDescent • Fuzzy Unions • Hyperparameter Sweeps • Visualizations • Applications • Comparison with PCA & t-SNE</p>
+                        </div>
+                    </div>
+
+                    <div class="roadmap-connector">
+                        <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>
+                    </div>
+
+                    <!-- Module 5 -->
+                    <div class="roadmap-node">
+                        <div class="node-badge">Module 5</div>
+                        <div class="node-content">
+                            <h3>Linear Discriminant Analysis (LDA)</h3>
+                            <p>Introduction • Supervised Objective • Scatter Matrices • Fisher Criterion • Generalized Eigenvalues • Python Implementation • Decision Boundaries • Applications • QDA vs LDA</p>
+                        </div>
+                    </div>
+
+                    <div class="roadmap-connector">
+                        <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>
+                    </div>
+
+                    <!-- Module 6 -->
+                    <div class="roadmap-node">
+                        <div class="node-badge">Module 6</div>
+                        <div class="node-content">
+                            <h3>Neural Autoencoders & VAEs</h3>
+                            <p>Introduction • Unsupervised Bottlenecks • Encoder/Decoder Architecture • Latent Representation • Training Loop • ELBO Loss • Variational Autoencoders • Reparameterization Trick • Python Keras Implementation • Visualizing Latent Spaces • Anomaly Detection</p>
+                        </div>
+                    </div>
+
+                    <div class="roadmap-connector">
+                        <svg viewBox="0 0 24 24" width="20" height="20" stroke="currentColor" stroke-width="2" fill="none"><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></svg>
+                    </div>
+
+                    <!-- Module 7 -->
+                    <div class="roadmap-node">
+                        <div class="node-badge">Module 7</div>
+                        <div class="node-content">
+                            <h3>Algorithmic Comparison & Summary</h3>
+                            <p>Comparison Matrix • Production Scaling • Sizing Pipeline Decision Guide</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Features Grid -->
+        <section id="features" class="features-section">
+            <div class="section-container">
+                <h2 class="section-title">Engineered for Deep Learning</h2>
+                <p class="section-subtitle">Everything you need to master complex dimensionality concepts with zero friction.</p>
+
+                <div class="features-grid">
+                    <div class="feature-card glass-card">
+                        <div class="feature-icon">
+                            <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path></svg>
+                        </div>
+                        <h3>Structured Learning</h3>
+                        <p>Lessons systematically ordered from basic feature foundations to deep generative autoencoders.</p>
+                    </div>
+
+                    <div class="feature-card glass-card">
+                        <div class="feature-icon">
+                            <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+                        </div>
+                        <h3>Mathematical Intuitions</h3>
+                        <p>Detailed derivations of Lagrange multipliers, SVD factorizations, and ELBO distributions.</p>
+                    </div>
+
+                    <div class="feature-card glass-card">
+                        <div class="feature-icon">
+                            <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"><path d="M3 3v18h18"/><path d="M18.7 8l-5.1 5.2-2.8-2.7L7 14.3"/></svg>
+                        </div>
+                        <h3>Visual Diagrams</h3>
+                        <p>Complex high-dimensional spaces mapped into intuitive vector graphs and manifold projections.</p>
+                    </div>
+
+                    <div class="feature-card glass-card">
+                        <div class="feature-icon">
+                            <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+                        </div>
+                        <h3>Progress Tracking</h3>
+                        <p>Keep track of your reading milestones, completed modules, and upcoming topic goals effortlessly.</p>
+                    </div>
+
+                    <div class="feature-card glass-card">
+                        <div class="feature-icon">
+                            <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+                        </div>
+                        <h3>Interview Preparation</h3>
+                        <p>Tackle curated standard interview questions covering real-world constraints and math derivations.</p>
+                    </div>
+
+                    <div class="feature-card glass-card">
+                        <div class="feature-icon">
+                            <svg viewBox="0 0 24 24" width="24" height="24" stroke="currentColor" stroke-width="2" fill="none"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/><line x1="12" y1="4" x2="12" y2="20"/></svg>
+                        </div>
+                        <h3>Hands-on Practice</h3>
+                        <p>Practical coding walk-throughs covering mathematical foundations up to library implementations.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Statistics Section -->
+        <section id="statistics" class="statistics-section">
+            <div class="section-container">
+                <div class="stats-grid">
+                    <div class="stat-item glass-card">
+                        <h3 class="stat-number">7</h3>
+                        <p class="stat-label">Core Modules</p>
+                    </div>
+
+                    <div class="stat-item glass-card">
+                        <h3 class="stat-number">119</h3>
+                        <p class="stat-label">Detailed Lessons</p>
+                    </div>
+
+                    <div class="stat-item glass-card">
+                        <h3 class="stat-number">5 Hours</h3>
+                        <p class="stat-label">Estimated Reading Time</p>
+                    </div>
+
+                    <div class="stat-item glass-card">
+                        <h3 class="stat-number">Intermediate</h3>
+                        <p class="stat-label">Course Difficulty</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- FAQ Section -->
+        <section id="faq" class="faq-section">
+            <div class="section-container">
+                <h2 class="section-title">Frequently Asked Questions</h2>
+                <p class="section-subtitle">Got questions about our curriculum? Find quick answers regarding mathematical approaches and models.</p>
+                
+                <div class="faq-list">
+                    <details class="faq-item">
+                        <summary>Why standardized features are required before running PCA? <span class="faq-arrow"></span></summary>
+                        <div class="faq-answer">
+                            PCA projects coordinates along directions that maximize variance. If features reside on vastly different scales (e.g. income in thousands vs age in years), the variables with large magnitudes will dominate the covariance matrix, and PCA will align eigenvectors with them, losing other feature attributes.
+                        </div>
+                    </details>
+                    
+                    <details class="faq-item">
+                        <summary>How does t-SNE solve the crowding problem? <span class="faq-arrow"></span></summary>
+                        <div class="faq-answer">
+                            t-SNE utilizes a Student-t distribution with 1 degree of freedom (which has much heavier tails than a Gaussian) to map similarities in the low-dimensional space. This allows moderately distant neighbors to sit much further apart in the 2D visualization coordinate space.
+                        </div>
+                    </details>
+
+                    <details class="faq-item">
+                        <summary>What makes UMAP faster than t-SNE? <span class="faq-arrow"></span></summary>
+                        <div class="faq-answer">
+                            UMAP utilizes Approximate Nearest Neighbor (ANN) search based on Random Projection Trees and optimizes the low-dimensional representation layout using Stochastic Gradient Descent (SGD) instead of standard gradient descent, yielding logarithmic time scaling.
+                        </div>
+                    </details>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="main-footer">
+        <div class="section-container footer-grid">
+            <div class="footer-brand">
+                <a href="index.html" class="footer-logo">Gradientts <span>Portal</span></a>
+                <p class="footer-tagline">
+                    An interactive and continuous learning environment designed to bridge the gap between complex mathematical theory and practical code implementation.
+                </p>
+            </div>
+
+            <div class="footer-links-group">
+                <div class="footer-links-col">
+                    <h4>Platform</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="learning-paths.html">Learning Paths</a></li>
+                        <li><a href="dashboard.html">Dashboard</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links-col">
+                    <h4>Resources</h4>
+                    <ul>
+                        <li><a href="#roadmap">Curriculum</a></li>
+                        <li><a href="#faq">FAQ</a></li>
+                        <li><a href="https://github.com" target="_blank">Documentation</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <div class="section-container bottom-flex">
+                <p>&copy; 2026 Gradientts Learning Portal. All rights reserved.</p>
+                <p class="author-tag">Machine Learning Internship Project | Built by <strong>Karne Trinesh</strong></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Global Application Logic -->
+    <script type="module" src="assets/js/app.js"></script>
+</body>
+</html>
