@@ -1,6 +1,47 @@
 // Gradientts Learning Portal - Global Application Script
 import { courseData } from './course-data.js';
 
+// Local Storage Migration for Curriculum v2
+(function migrateLocalStorage() {
+    if (localStorage.getItem('curriculum_version') === 'v2') {
+        return;
+    }
+    
+    const completedKey = 'completed_dimensionality-reduction';
+    const oldCompleted = JSON.parse(localStorage.getItem(completedKey) || '[]');
+    if (Array.isArray(oldCompleted) && oldCompleted.length > 0) {
+        const newCompleted = oldCompleted.map(item => {
+            if (item.startsWith('lesson-5-')) {
+                return item.replace('lesson-5-', 'lesson-6-');
+            } else if (item.startsWith('lesson-6-')) {
+                return item.replace('lesson-6-', 'lesson-5-');
+            } else if (item === 'quiz-module-5') {
+                return 'quiz-module-6';
+            } else if (item === 'quiz-module-6') {
+                return 'quiz-module-5';
+            }
+            return item;
+        });
+        localStorage.setItem(completedKey, JSON.stringify(newCompleted));
+    }
+    
+    const bookmarksKey = 'bookmarks_dimensionality-reduction';
+    const oldBookmarks = JSON.parse(localStorage.getItem(bookmarksKey) || '[]');
+    if (Array.isArray(oldBookmarks) && oldBookmarks.length > 0) {
+        const newBookmarks = oldBookmarks.map(item => {
+            if (item.startsWith('lesson-5-')) {
+                return item.replace('lesson-5-', 'lesson-6-');
+            } else if (item.startsWith('lesson-6-')) {
+                return item.replace('lesson-6-', 'lesson-5-');
+            }
+            return item;
+        });
+        localStorage.setItem(bookmarksKey, JSON.stringify(newBookmarks));
+    }
+    
+    localStorage.setItem('curriculum_version', 'v2');
+})();
+
 document.addEventListener('DOMContentLoaded', () => {
     initTheme();
     initProfileDropdown();
@@ -277,7 +318,7 @@ function checkAchievements(completedItems) {
     if (completedItems.includes('quiz-module-3') && completedItems.includes('quiz-module-4')) {
         checkAndUnlock('manifold-master');
     }
-    if (completedItems.includes('quiz-module-6')) {
+    if (completedItems.includes('quiz-module-5')) {
         checkAndUnlock('neural-architect');
     }
     if (completedItems.includes('quiz-module-7')) {

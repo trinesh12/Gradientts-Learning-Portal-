@@ -798,176 +798,176 @@ const visualizationMap = {
     },
 
     // ==========================================
-    // MODULE 5: Linear Discriminant Analysis (LDA)
+    // MODULE 5: Autoencoders & Variational Autoencoders (VAE)
     // ==========================================
     'lesson-5-1': {
-        image: "lda_summary_dashboard.png",
-        title: "LDA Complete Summary Dashboard",
-        caption: "LDA Summary Dashboard. Observe the complete analytical layout of Linear Discriminant Analysis on the Iris dataset, showcasing class distributions, projections, and boundaries."
-    },
-    'lesson-5-2': {
-        image: makeClusterPlotSVG('supervised'),
-        title: "Supervised Class Separation Line Casting",
-        caption: "Supervised Class Projection. Observe how LDA uses class labels to identify a projection line that minimizes class overlap, unlike unsupervised PCA."
-    },
-    'lesson-5-3': {
-        image: "lda_raw_feature_distributions.png",
-        title: "LDA Raw Feature Class Distributions",
-        caption: "Raw Feature Distributions. Observe how individual features (e.g. petal length) show varying degrees of overlap, highlighting the need for multi-dimensional class separation."
-    },
-    'lesson-5-4': {
-        image: makeFlowchartSVG(['Class Centroids', 'Sample Deviations', 'Sum of Squares', 'Within-Class Sw']),
-        title: "Within-Class Variance Boundaries (S_w)",
-        caption: "Within-Class Scatter. Observe how LDA measures the spread of samples within each class. Minimizing this spread yields tight, distinct clusters."
-    },
-    'lesson-5-5': {
-        image: makeFlowchartSVG(['Global Mean', 'Class Means', 'Mean Spacings', 'Between-Class Sb']),
-        title: "Between-Class Mean Distances (S_b)",
-        caption: "Between-Class Scatter. Observe how LDA measures the distance between class centroids. Maximizing this distance separates classes in the projected space."
-    },
-    'lesson-5-6': {
-        image: "lda_component_scalings.png",
-        title: "LDA Component Loading Scalings",
-        caption: "LDA Scalings. Observe the coefficients indicating how much each original feature contributes to the linear discriminants (LD1 and LD2)."
-    },
-    'lesson-5-7': {
-        image: "lda_explained_variance.png",
-        title: "LDA Explained Variance vs PCA",
-        caption: "LDA Explained Variance. Observe how the first LDA component captures over 99% of the discriminative information, compared to PCA's variance spread."
-    },
-    'lesson-5-8': {
-        image: "lda_decision_regions.png",
-        title: "LDA Linear Decision Boundaries",
-        caption: "LDA Decision Boundaries. Observe how LDA draws linear decision boundaries in the 2D projected space to classify samples into Iris species."
-    },
-    'lesson-5-9': {
-        image: "lda_classifier.png",
-        title: "LDA Classifier Cross-Validation Performance",
-        caption: "LDA Classifier Performance. Observe the cross-validation score verifying the classification accuracy of the LDA model on the Iris dataset."
-    },
-    'lesson-5-10': {
-        image: "lda_2d_projection.png",
-        title: "LDA 2D Class Projected Space",
-        caption: "LDA 2D Projected Space. Observe how the three Iris species separate cleanly into distinct clusters along the first two linear discriminants."
-    },
-    'lesson-5-11': {
-        image: "lda_fisher_score.png",
-        title: "Fisher Discriminant Class separation metrics",
-        caption: "Fisher Score Comparison. Observe how the Fisher score quantifies class separation, showing LDA's superiority over PCA for classification tasks."
-    },
-    'lesson-5-12': {
-        image: "lda_classifier.png",
-        title: "Dimensionality reduction for Classifier Optimization",
-        caption: "LMS Classification Pipeline. Observe how LDA acts as a preprocessing step, reducing features to optimize classifier training."
-    },
-    'lesson-5-13': {
-        image: makedecisionBoundarySVG(),
-        title: "LDA Failure on Nested Concentric Classes",
-        caption: "LDA Failure on Nested Classes. Observe how LDA's assumption of linear boundaries fails when classes are nested concentrically, requiring non-linear methods."
-    },
-    'lesson-5-14': {
-        image: "lda_vs_pca.png",
-        title: "Supervised LDA vs Unsupervised PCA Projections Comparison",
-        caption: "LDA vs PCA Projections. Observe how PCA focuses on total data spread (maximum variance), while LDA isolates class groupings by maximizing separation."
-    },
-    'lesson-5-15': {
-        image: makeFlowchartSVG(['Outliers in Class', 'Skewed Class Means', 'Distorted Covariance', 'Shifted Boundaries']),
-        title: "Outlier Sensitivity on Class Covariance Matrices",
-        caption: "LDA Outlier Sensitivity. Observe how extreme outliers skew class means and covariance matrices, shifting the decision boundaries."
-    },
-
-    // ==========================================
-    // MODULE 6: Autoencoders (AE) and Variational Autoencoders (VAE)
-    // ==========================================
-    'lesson-6-1': {
         image: makeNetworkSVG([6, 4, 2, 4, 6]),
         title: "Autoencoder Symmetric Network Architecture",
         caption: "Autoencoder Architecture. Observe the symmetric design: an input layer, an encoder that tapers to a bottleneck, and a decoder that reconstructs the output."
     },
-    'lesson-6-2': {
+    'lesson-5-2': {
         image: makeCurvedManifoldSVG(),
         title: "Curved Manifold Flattening Layers",
         caption: "Manifold Flattening. Observe how stacking non-linear layers allows a deep autoencoder to unroll and flatten curved manifolds."
     },
-    'lesson-6-3': {
+    'lesson-5-3': {
         image: "vae_mnist_samples.png",
         title: "MNIST Digit Ingestion Samples",
         caption: "MNIST Training Samples. Observe the handwritten digit images used to train the autoencoder to compress and reconstruct visual features."
     },
-    'lesson-6-4': {
+    'lesson-5-4': {
         image: makeNetworkSVG([8, 6, 4, 2]),
         title: "Encoder Network Tapering nodes",
         caption: "Encoder Network. Observe how the encoder layers taper down, compressing raw feature dimensions into a compact bottleneck representation."
     },
-    'lesson-6-5': {
+    'lesson-5-5': {
         image: "vae_ae_latent_space.png",
         title: "Autoencoder 2D Latent Space Clusters",
         caption: "Autoencoder Latent Space. Observe how the plain autoencoder maps test digits into clusters. Note the empty gaps between groups, which can decode to garbage."
     },
-    'lesson-6-6': {
+    'lesson-5-6': {
         image: makeNetworkSVG([2, 4, 6, 8]),
         title: "Decoder Network Expanding nodes",
         caption: "Decoder Network. Observe how the decoder layers expand, reconstructing the original high-dimensional features from the compressed bottleneck."
     },
-    'lesson-6-7': {
+    'lesson-5-7': {
         image: makeFlowchartSVG(['Forward Pass', 'Reconstruction Loss', 'Compute Gradients', 'Backpropagation']),
         title: "Autoencoder Training Iterative Cycle",
         caption: "Training Loop. Observe the cycle: forward pass reconstruction, loss computation, gradient calculation, and weight updates via backpropagation."
     },
-    'lesson-6-8': {
+    'lesson-5-8': {
         image: "vae_ae_loss.png",
         title: "Autoencoder Reconstruction Loss Curves",
         caption: "Training Loss Curves. Observe the training and validation loss curves dropping steadily, indicating successful learning of the reconstruction mapping."
     },
-    'lesson-6-9': {
+    'lesson-5-9': {
         image: "vae_generated_digits.png",
         title: "VAE Generated Handwritten Digits",
         caption: "VAE Generative Outputs. Observe the synthetic handwritten digits generated by passing random latent samples through the decoder."
     },
-    'lesson-6-10': {
+    'lesson-5-10': {
         image: "vae_latent_space.png",
         title: "VAE 2D Latent Space Distributions",
         caption: "VAE Latent Space. Observe the smooth, continuous latent space of the VAE, centered at the origin with overlapping class distributions."
     },
-    'lesson-6-11': {
+    'lesson-5-11': {
         image: makeFlowchartSVG(['Encoder', 'μ & log(σ²)', 'z = μ + σ ⊙ ε', 'Decoder']),
         title: "Reparameterization Trick Gradient Bypass",
         caption: "Reparameterization Trick. Observe how isolating the randomness in an external noise node (ε) allows backpropagation gradients to flow through μ and σ."
     },
-    'lesson-6-12': {
+    'lesson-5-12': {
         image: "vae_loss_components.png",
         title: "VAE Loss Component Convergence curves",
         caption: "VAE Loss Curves. Observe the total loss, reconstruction loss, and KL divergence loss converging over training epochs."
     },
-    'lesson-6-13': {
+    'lesson-5-13': {
         image: "vae_reconstruction.png",
         title: "VAE Digit Reconstructions",
         caption: "Original vs Reconstructed. Observe the comparison between original MNIST digits and their VAE reconstructions, showing the model's compression fidelity."
     },
-    'lesson-6-14': {
+    'lesson-5-14': {
         image: "vae_latent_interpolation.png",
         title: "VAE Latent Space Image Interpolation",
         caption: "Latent Interpolation. Observe the smooth transition between two digits (e.g. 7 and 1) as we walk along a path in the VAE latent space."
     },
-    'lesson-6-15': {
+    'lesson-5-15': {
         image: "vae_ae_vs_vae.png",
         title: "Autoencoder vs VAE Reconstruction performance comparison",
         caption: "AE vs VAE Reconstructions. Observe side-by-side: plain Autoencoder vs VAE reconstructions, showcasing the impact of latent regularization."
     },
-    'lesson-6-16': {
+    'lesson-5-16': {
         image: makeFlowchartSVG(['Strong KL Loss', 'z collapses to Prior', 'Decoder ignores z', 'Posterior Collapse']),
         title: "Posterior Collapse VAE Information Loss",
         caption: "Posterior Collapse. Observe how a strong KL divergence term can cause the latent code to collapse to the prior, prompting the decoder to ignore the latent space."
     },
-    'lesson-6-17': {
+    'lesson-5-17': {
         image: "vae_ae_vs_vae.png",
         title: "Autoencoder vs VAE Latent Spaces comparison",
         caption: "AE vs VAE Comparison. Observe the structural difference: the plain AE has discontinuous clusters with gaps, while the VAE is continuous, dense, and centered."
     },
-    'lesson-6-18': {
+    'lesson-5-18': {
         image: makeFlowchartSVG(['Bottleneck too Large', 'Identity Map learned', 'Zero Compression', 'Overfitted Model']),
         title: "Identity Map Overfitting in Large Bottlenecks",
         caption: "Overfitting in Autoencoders. Observe how excessive bottleneck capacity allows the model to learn a trivial identity mapping, failing to extract meaningful features."
+    },
+
+    // ==========================================
+    // MODULE 6: Linear Discriminant Analysis (LDA)
+    // ==========================================
+    'lesson-6-1': {
+        image: "lda_summary_dashboard.png",
+        title: "LDA Complete Summary Dashboard",
+        caption: "LDA Summary Dashboard. Observe the complete analytical layout of Linear Discriminant Analysis on the Iris dataset, showcasing class distributions, projections, and boundaries."
+    },
+    'lesson-6-2': {
+        image: makeClusterPlotSVG('supervised'),
+        title: "Supervised Class Separation Line Casting",
+        caption: "Supervised Class Projection. Observe how LDA uses class labels to identify a projection line that minimizes class overlap, unlike unsupervised PCA."
+    },
+    'lesson-6-3': {
+        image: "lda_raw_feature_distributions.png",
+        title: "LDA Raw Feature Class Distributions",
+        caption: "Raw Feature Distributions. Observe how individual features (e.g. petal length) show varying degrees of overlap, highlighting the need for multi-dimensional class separation."
+    },
+    'lesson-6-4': {
+        image: makeFlowchartSVG(['Class Centroids', 'Sample Deviations', 'Sum of Squares', 'Within-Class Sw']),
+        title: "Within-Class Variance Boundaries (S_w)",
+        caption: "Within-Class Scatter. Observe how LDA measures the spread of samples within each class. Minimizing this spread yields tight, distinct clusters."
+    },
+    'lesson-6-5': {
+        image: makeFlowchartSVG(['Global Mean', 'Class Means', 'Mean Spacings', 'Between-Class Sb']),
+        title: "Between-Class Mean Distances (S_b)",
+        caption: "Between-Class Scatter. Observe how LDA measures the distance between class centroids. Maximizing this distance separates classes in the projected space."
+    },
+    'lesson-6-6': {
+        image: "lda_component_scalings.png",
+        title: "LDA Component Loading Scalings",
+        caption: "LDA Scalings. Observe the coefficients indicating how much each original feature contributes to the linear discriminants (LD1 and LD2)."
+    },
+    'lesson-6-7': {
+        image: "lda_explained_variance.png",
+        title: "LDA Explained Variance vs PCA",
+        caption: "LDA Explained Variance. Observe how the first LDA component captures over 99% of the discriminative information, compared to PCA's variance spread."
+    },
+    'lesson-6-8': {
+        image: "lda_decision_regions.png",
+        title: "LDA Linear Decision Boundaries",
+        caption: "LDA Decision Boundaries. Observe how LDA draws linear decision boundaries in the 2D projected space to classify samples into Iris species."
+    },
+    'lesson-6-9': {
+        image: "lda_classifier.png",
+        title: "LDA Classifier Cross-Validation Performance",
+        caption: "LDA Classifier Performance. Observe the cross-validation score verifying the classification accuracy of the LDA model on the Iris dataset."
+    },
+    'lesson-6-10': {
+        image: "lda_2d_projection.png",
+        title: "LDA 2D Class Projected Space",
+        caption: "LDA 2D Projected Space. Observe how the three Iris species separate cleanly into distinct clusters along the first two linear discriminants."
+    },
+    'lesson-6-11': {
+        image: "lda_fisher_score.png",
+        title: "Fisher Discriminant Class separation metrics",
+        caption: "Fisher Score Comparison. Observe how the Fisher score quantifies class separation, showing LDA's superiority over PCA for classification tasks."
+    },
+    'lesson-6-12': {
+        image: "lda_classifier.png",
+        title: "Dimensionality reduction for Classifier Optimization",
+        caption: "LMS Classification Pipeline. Observe how LDA acts as a preprocessing step, reducing features to optimize classifier training."
+    },
+    'lesson-6-13': {
+        image: makedecisionBoundarySVG(),
+        title: "LDA Failure on Nested Concentric Classes",
+        caption: "LDA Failure on Nested Classes. Observe how LDA's assumption of linear boundaries fails when classes are nested concentrically, requiring non-linear methods."
+    },
+    'lesson-6-14': {
+        image: "lda_vs_pca.png",
+        title: "Supervised LDA vs Unsupervised PCA Projections Comparison",
+        caption: "LDA vs PCA Projections. Observe how PCA focuses on total data spread (maximum variance), while LDA isolates class groupings by maximizing separation."
+    },
+    'lesson-6-15': {
+        image: makeFlowchartSVG(['Outliers in Class', 'Skewed Class Means', 'Distorted Covariance', 'Shifted Boundaries']),
+        title: "Outlier Sensitivity on Class Covariance Matrices",
+        caption: "LDA Outlier Sensitivity. Observe how extreme outliers skew class means and covariance matrices, shifting the decision boundaries."
     },
 
     // ==========================================
@@ -994,14 +994,14 @@ const visualizationMap = {
         caption: "UMAP Projection. Review how UMAP balances local clusters and global relationships, scaling efficiently to large datasets."
     },
     'lesson-7-5': {
-        image: "lda_vs_pca.png",
-        title: "Supervised LDA Projections review",
-        caption: "LDA vs PCA. Review how supervised LDA utilizes class labels to maximize class separability for classification tasks."
-    },
-    'lesson-7-6': {
         image: "vae_ae_vs_vae.png",
         title: "Autoencoders and VAE Projections review",
         caption: "Neural Projections. Review how deep autoencoders extract non-linear representations, and VAEs regularize the latent space for generation."
+    },
+    'lesson-7-6': {
+        image: "lda_vs_pca.png",
+        title: "Supervised LDA Projections review",
+        caption: "LDA vs PCA. Review how supervised LDA utilizes class labels to maximize class separability for classification tasks."
     },
     'lesson-7-7': {
         image: "pca_tsne_umap_comparison.png",

@@ -149,47 +149,11 @@ export default {
     },
     {
         "id": "lesson-7-5",
-        "title": "Review of LDA",
-        "time": "10 mins",
-        "difficulty": "Beginner",
-        "objectives": "Review Linear Discriminant Analysis supervised classification workflows.",
-        "prerequisites": "Module 5 LDA concepts.",
-        "subtopics": [
-            "Why This Topic Matters",
-            "Beginner-Friendly Explanation",
-            "Real-Life Analogy",
-            "Technical Explanation",
-            "Mathematical Concepts",
-            "Comparison Tables",
-            "Workflow",
-            "Visual Examples",
-            "Applications",
-            "Advantages",
-            "Limitations",
-            "Summary",
-            "Interview Questions",
-            "References"
-        ],
-        "content": "    <h3>Why This Topic Matters</h3>\n    <p>LDA is the primary supervised dimensionality reduction method. Reviewing its class-separating scatter matrix mechanics explains when it is preferred over unsupervised PCA.</p>\n\n    <h3>Beginner-Friendly Explanation</h3>\n    <p>LDA is like sorting items by their colors instead of their sizes. If you want to divide mixed colored marbles, you need the labels (colors) to split them cleanly. LDA uses labels directly to draw clear boundaries.</p>\n\n    <h3>Real-Life Analogy</h3>\n    <p>A post office. Mail is sorted into bins based on target labels (destination countries) rather than sorting items by box size or weight.</p>\n\n    <h3>Technical Explanation</h3>\n    <p>LDA calculates within-class scatter $S_W$ and between-class scatter $S_B$. It solves the generalized eigenvalue problem $S_B w = \\lambda S_W w$ to find directions that maximize class separation (Fisher Criterion). Bounded to at most $C-1$ components.</p>\n\n    <h3>Mathematical Concepts</h3>\n    <p>The Fisher Criterion objective function is:</p>\n    <div class=\"formula-card\">\n        $$J(w) = \\frac{w^T S_B w}{w^T S_W w}$$\n        <p class=\"symbol-legend\">$S_B$: between-class scatter. $S_W$: within-class scatter.</p>\n    </div>\n\n    <h3>Comparison Tables</h3>\n    <p>Refer to the master comparison table in Feature-by-Feature Comparison for complete details.</p>\n\n    <h3>Workflow</h3>\n    <ol class=\"step-list\">\n        <li data-step=\"1\">Calculate class means and global mean.</li>\n        <li data-step=\"2\">Compute scatter matrices $S_W$ and $S_B$.</li>\n        <li data-step=\"3\">Solve the generalized eigenvalue problem for the top eigenvectors.</li>\n    </ol>\n\n    <h3>Visual Examples</h3>\n    <p>Refer to the comparison charts and flowcharts embedded in the lessons for illustration.</p>\n\n    <h3>Applications</h3>\n    <p>Preprocessing feature arrays before running linear classification models.</p>\n\n    <h3>Advantages</h3>\n    <ul>\n        <li>Supervised objective directly aids classification.</li>\n        <li>Extremely fast closed-form solution.</li>\n    </ul>\n\n    <h3>Limitations</h3>\n    <ul>\n        <li>Requires target labels.</li>\n        <li>Bounded to project onto at most $C-1$ components.</li>\n    </ul>\n\n    <h3>Summary</h3>\n    <ul>\n        <li>LDA is linear, supervised, and maximizes class separation.</li>\n        <li>It is bounded to project onto at most $C-1$ components.</li>\n        <li>Assumes Gaussian class distributions and shared covariance.</li>\n    </ul>\n\n    <h3>Interview Questions</h3>\n    <div class=\"accordion-container\">\n        <details class=\"accordion-item\">\n            <summary class=\"accordion-header\">Q: Why can LDA extract at most C-1 components? <span class=\"accordion-arrow\"></span></summary>\n            <div class=\"accordion-content\">\n                <p>Because the between-class scatter matrix $S_B$ is built from $C$ mean difference vectors that sum to zero, restricting its rank to at most $C-1$.</p>\n            </div>\n        </details>\n    </div>\n\n    <h3>References</h3>\n    <p class=\"symbol-legend\">Fisher, R. A. (1936). The Use of Multiple Measurements in Taxonomic Problems. Annals of Eugenics.</p>\n",
-        "inlineQuiz": {
-            "question": "What is the component projection limit in LDA for 3 classes?",
-            "options": [
-                "3 components",
-                "2 components",
-                "1 component",
-                "Unlimited"
-            ],
-            "answer": 1,
-            "explanation": "LDA can extract at most $C-1$ components, where $C$ is the number of classes. For 3 classes, the limit is $3 - 1 = 2$."
-        }
-    },
-    {
-        "id": "lesson-7-6",
-        "title": "Review of Autoencoders & VAE",
+        "title": "Review of Autoencoders & Variational Autoencoders (VAE)",
         "time": "10 mins",
         "difficulty": "Advanced",
         "objectives": "Review Autoencoder and VAE architectures, losses, and reparameterization tricks.",
-        "prerequisites": "Module 6 Autoencoder concepts.",
+        "prerequisites": "Module 5 Autoencoder concepts.",
         "subtopics": [
             "Why This Topic Matters",
             "Beginner-Friendly Explanation",
@@ -217,6 +181,42 @@ export default {
             ],
             "answer": 1,
             "explanation": "The KL divergence term regularizes the latent space toward the standard normal prior, preventing the model from assigning zero variance to encodings."
+        }
+    },
+    {
+        "id": "lesson-7-6",
+        "title": "Review of LDA",
+        "time": "10 mins",
+        "difficulty": "Beginner",
+        "objectives": "Review Linear Discriminant Analysis supervised classification workflows.",
+        "prerequisites": "Module 6 LDA concepts.",
+        "subtopics": [
+            "Why This Topic Matters",
+            "Beginner-Friendly Explanation",
+            "Real-Life Analogy",
+            "Technical Explanation",
+            "Mathematical Concepts",
+            "Comparison Tables",
+            "Workflow",
+            "Visual Examples",
+            "Applications",
+            "Advantages",
+            "Limitations",
+            "Summary",
+            "Interview Questions",
+            "References"
+        ],
+        "content": "    <h3>Why This Topic Matters</h3>\n    <p>LDA is the primary supervised dimensionality reduction method. Reviewing its class-separating scatter matrix mechanics explains when it is preferred over unsupervised PCA.</p>\n\n    <h3>Beginner-Friendly Explanation</h3>\n    <p>LDA is like sorting items by their colors instead of their sizes. If you want to divide mixed colored marbles, you need the labels (colors) to split them cleanly. LDA uses labels directly to draw clear boundaries.</p>\n\n    <h3>Real-Life Analogy</h3>\n    <p>A post office. Mail is sorted into bins based on target labels (destination countries) rather than sorting items by box size or weight.</p>\n\n    <h3>Technical Explanation</h3>\n    <p>LDA calculates within-class scatter $S_W$ and between-class scatter $S_B$. It solves the generalized eigenvalue problem $S_B w = \\lambda S_W w$ to find directions that maximize class separation (Fisher Criterion). Bounded to at most $C-1$ components.</p>\n\n    <h3>Mathematical Concepts</h3>\n    <p>The Fisher Criterion objective function is:</p>\n    <div class=\"formula-card\">\n        $$J(w) = \\frac{w^T S_B w}{w^T S_W w}$$\n        <p class=\"symbol-legend\">$S_B$: between-class scatter. $S_W$: within-class scatter.</p>\n    </div>\n\n    <h3>Comparison Tables</h3>\n    <p>Refer to the master comparison table in Feature-by-Feature Comparison for complete details.</p>\n\n    <h3>Workflow</h3>\n    <ol class=\"step-list\">\n        <li data-step=\"1\">Calculate class means and global mean.</li>\n        <li data-step=\"2\">Compute scatter matrices $S_W$ and $S_B$.</li>\n        <li data-step=\"3\">Solve the generalized eigenvalue problem for the top eigenvectors.</li>\n    </ol>\n\n    <h3>Visual Examples</h3>\n    <p>Refer to the comparison charts and flowcharts embedded in the lessons for illustration.</p>\n\n    <h3>Applications</h3>\n    <p>Preprocessing feature arrays before running linear classification models.</p>\n\n    <h3>Advantages</h3>\n    <ul>\n        <li>Supervised objective directly aids classification.</li>\n        <li>Extremely fast closed-form solution.</li>\n    </ul>\n\n    <h3>Limitations</h3>\n    <ul>\n        <li>Requires target labels.</li>\n        <li>Bounded to project onto at most $C-1$ components.</li>\n    </ul>\n\n    <h3>Summary</h3>\n    <ul>\n        <li>LDA is linear, supervised, and maximizes class separation.</li>\n        <li>It is bounded to project onto at most $C-1$ components.</li>\n        <li>Assumes Gaussian class distributions and shared covariance.</li>\n    </ul>\n\n    <h3>Interview Questions</h3>\n    <div class=\"accordion-container\">\n        <details class=\"accordion-item\">\n            <summary class=\"accordion-header\">Q: Why can LDA extract at most C-1 components? <span class=\"accordion-arrow\"></span></summary>\n            <div class=\"accordion-content\">\n                <p>Because the between-class scatter matrix $S_B$ is built from $C$ mean difference vectors that sum to zero, restricting its rank to at most $C-1$.</p>\n            </div>\n        </details>\n    </div>\n\n    <h3>References</h3>\n    <p class=\"symbol-legend\">Fisher, R. A. (1936). The Use of Multiple Measurements in Taxonomic Problems. Annals of Eugenics.</p>\n",
+        "inlineQuiz": {
+            "question": "What is the component projection limit in LDA for 3 classes?",
+            "options": [
+                "3 components",
+                "2 components",
+                "1 component",
+                "Unlimited"
+            ],
+            "answer": 1,
+            "explanation": "LDA can extract at most $C-1$ components, where $C$ is the number of classes. For 3 classes, the limit is $3 - 1 = 2$."
         }
     },
     {
@@ -472,7 +472,7 @@ export default {
                 "t-SNE"
             ],
             "answer": 2,
-            "explanation": "Neural Autoencoders require large datasets to optimize weights and prevent overfitting."
+            "explanation": "Autoencoders & Variational Autoencoders (VAE) require large datasets to optimize weights and prevent overfitting."
         }
     },
     {
